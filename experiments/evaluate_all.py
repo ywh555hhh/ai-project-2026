@@ -49,10 +49,12 @@ SPLITS = ("development", "final")
 
 
 def read(name):
+    """Load one bundled benchmark JSON file by name."""
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
 def processor_name():
+    """Find the CPU model using platform-specific sources for the timing record."""
     if os.environ.get("PROCESSOR_IDENTIFIER"):
         return os.environ["PROCESSOR_IDENTIFIER"]
     cpuinfo = Path("/proc/cpuinfo")
@@ -64,7 +66,7 @@ def processor_name():
 
 
 def run_official():
-    """Canonical starter harness, one run per split, no code changes."""
+    """Run the supplied evaluator in a separate process for each split."""
     RESULTS.mkdir(exist_ok=True)
     outputs = {}
     for split in SPLITS:
@@ -196,6 +198,8 @@ def cross_check(official, extended):
 
 
 def main():
+    """Replay development selection, cross-check both evaluators and record timing."""
+    # Do not run the final split unless the original development choice still matches.
     frozen = validate_selection()
     print(f"frozen a={frozen['chosen_alpha']} (frozen at {frozen['frozen_at_utc']})")
 

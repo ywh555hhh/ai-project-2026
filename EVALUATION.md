@@ -202,17 +202,11 @@ NSC ranks larger scored projection capacity highly; the parameter baseline and o
 
 ## Reproduction
 
-Python 3.9+ and the standard library suffice for the numeric pipeline. Optional
-SciPy independently verifies the rank correlations. From the repository root:
-
-```bash
-python nsc-starter/check_starter.py
-python experiments/select_alpha.py
-python experiments/dataset.py
-python experiments/mechanism.py
-python experiments/evaluate_all.py
-python experiments/analyze.py
-```
+See [Setup and reproduction](README.md#setup-and-reproduction) for the tested
+Python environment, exact commands, expected outputs and step-by-step timings.
+The full setup includes SciPy for independent rank-correlation verification and
+Matplotlib for the report figures. The commands also distinguish regenerating
+figures and tables from the submitted snapshot from measuring fresh runtimes.
 
 The development choice is already recorded in `experiments/frozen_config.json`.
 `select_alpha.py` reproduces and verifies the complete development sweep without

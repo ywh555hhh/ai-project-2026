@@ -6,6 +6,7 @@ from nsc import layer_capacities, layers, psi_mp
 
 
 def decompose(config):
+    """Return the NSC baseline, prefix components (U, P, R), and reconstruction error."""
     d, heads, inner = layers(config)
     b = layer_capacities(config)
     q = [2 * psi_mp(d, f) for f in inner]
@@ -13,6 +14,7 @@ def decompose(config):
     total = math.fsum(b)
     denominator = total + ours.EPS
     mean_attention = math.fsum(attention) / len(attention)
+    # Each unordered FFN pair contributes once; only the attention terms retain order.
     invariant = math.fsum(q[i] * q[j] for i in range(len(q)) for j in range(i)) / denominator
     positional = mean_attention * math.fsum(i * v for i, v in enumerate(q)) / denominator
     residual = math.fsum(q[i] * math.fsum(a - mean_attention for a in attention[:i])
@@ -25,5 +27,6 @@ def decompose(config):
 
 
 def without_head_residual(config, alpha):
+    """Score the architecture after dropping the head-dependent residual R."""
     parts = decompose(config)
     return parts["s0"] + alpha * (parts["ffn_invariant"] + parts["position"])

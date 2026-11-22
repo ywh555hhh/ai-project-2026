@@ -1,11 +1,4 @@
-# CS5491 NSC project — core harness (nsc-starter/) is Python 3.9+ standard
-# library only. There is nothing to install to run check_starter.py or
-# evaluate.py; no training, GPU, model download or LLM API is involved.
-#
-# Optional independent rank-correlation verification (the full experiment
-# pipeline and bootstrap also run without third-party packages):
-# scipy>=1.10
-#
-# Report figures only (experiments/plot_figures.py). The core harness in
-# nsc-starter/ still needs no third-party package:
-# matplotlib>=3.5
+# Full report reproduction with Python 3.10 (tested on 3.10.20).
+# The core scoring and evaluation harness uses only the standard library.
+matplotlib==3.10.9  # Report figures (PNG and PDF)
+scipy==1.15.3       # Independent Spearman and Kendall verification

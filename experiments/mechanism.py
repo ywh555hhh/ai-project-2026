@@ -53,10 +53,12 @@ def measure(config):
 
 
 def close(a, b):
+    """Compare scores with an absolute tolerance floor and relative scaling."""
     return abs(a - b) <= TOL * max(1.0, abs(a), abs(b))
 
 
 def main():
+    """Validate the synthetic cases and limiting identities; return a failure status if needed."""
     data = json.loads((HERE / "data" / "counterfactuals.json").read_text(encoding="utf-8"))
     case_results, failures = [], []
     nsc_deltas, ours_deltas, head_only_ours, head_only_control = [], [], [], []

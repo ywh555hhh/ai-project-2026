@@ -27,6 +27,7 @@ CAPS = (10_000_000, 20_000_000, 30_000_000, 50_000_000)
 
 
 def read(name):
+    """Load a UTF-8 JSON file from the bundled starter data directory."""
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
@@ -38,6 +39,7 @@ def minimal(config):
 
 
 def permute(config, reverse_ffn=False, rotate_ffn=False, reverse_heads=False):
+    """Copy the scorer fields, reordering FFN widths and head counts independently."""
     result = minimal(config)
     inner = list(result["d_inner"])
     heads = list(result["n_head"])
@@ -52,6 +54,7 @@ def permute(config, reverse_ffn=False, rotate_ffn=False, reverse_heads=False):
 
 
 def build_manifest():
+    """Summarize the archive, split membership and resource pools without reading labels."""
     configs = read("architectures.json")
     resources = read("resources.json")
     splits = read("splits.json")
@@ -187,6 +190,7 @@ def build_counterfactuals():
 
 
 def main():
+    """Regenerate the benchmark manifest and unlabeled counterfactual dataset."""
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = build_manifest()
     counterfactuals = build_counterfactuals()

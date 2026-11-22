@@ -133,6 +133,7 @@ def font_note() -> str:
 # Small helpers
 # --------------------------------------------------------------------------
 def load(name: str) -> dict:
+    """Load a JSON result table from the selected experiment data directory."""
     with open(DATA_DIR / name, encoding="utf-8") as handle:
         return json.load(handle)
 
@@ -147,6 +148,7 @@ def panel_title(ax, title: str, subtitle: str = "") -> None:
 
 
 def despine(ax) -> None:
+    """Hide the top and right axis borders for a lighter plot frame."""
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
 
@@ -191,15 +193,15 @@ def spearman(x, y):
 
 
 def rho_label(value) -> str:
+    """Format a displayed correlation, including unavailable values."""
     return "n/a" if value is None else f"{value:.4f}"
 
 
 def save(fig, stem: str, out_dir: Path, formats, dpi: int) -> list:
     """Write the figure as PNG (raster, for preview) and PDF (vector, print).
 
-    The PDF metadata is pinned so that regenerating the figures is
-    byte-for-byte reproducible: a timestamp in the file would otherwise make
-    two runs of the same command differ.
+    Suppress PDF timestamps so they do not introduce differences between
+    runs that use the same inputs, rendering libraries and fonts.
     """
     written = []
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -418,6 +420,7 @@ FAMILY_LABELS = {
 
 
 def _abs_delta(entry, key):
+    """Return the plotted absolute delta at alpha=1, defaulting to zero if absent."""
     values = entry.get(key) or {}
     value = values.get("1.0")
     return 0.0 if value is None else abs(float(value))
@@ -586,6 +589,7 @@ CAPS = (10_000_000, 20_000_000, 30_000_000, 50_000_000)
 
 
 def _selection_index(cases):
+    """Index budget-selection cases by parameter cap and shortlist size."""
     return {(case["parameter_cap"], case["k"]): case for case in cases}
 
 
@@ -1001,6 +1005,7 @@ def write_caption_file(out_dir: Path, written: dict) -> Path:
 
 
 def main(argv=None) -> int:
+    """Parse plot options, read the result snapshot and write figures and captions."""
     global DATA_DIR
     parser = argparse.ArgumentParser(
         description="Render the report figures from the committed tables.")

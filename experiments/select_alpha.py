@@ -28,6 +28,7 @@ TIE_TOL = 1e-12
 
 
 def development_selection():
+    """Replay the alpha sweep and same-alpha control using development labels only."""
     configs = json.loads((STARTER_DATA / "architectures.json").read_text(encoding="utf-8"))
     splits = json.loads((STARTER_DATA / "splits.json").read_text(encoding="utf-8"))
     dev_labels = json.loads((STARTER_DATA / "development_labels.json").read_text(encoding="utf-8"))
@@ -79,6 +80,7 @@ def development_selection():
 
 
 def validate_selection():
+    """Return the freeze record only if its sweep and scorer alpha still agree."""
     record = json.loads((HERE / "frozen_config.json").read_text(encoding="utf-8"))
     replay = development_selection()
     for key, value in replay.items():
@@ -90,6 +92,7 @@ def validate_selection():
 
 
 def main():
+    """Print the verified development sweep without modifying its freeze record."""
     record = validate_selection()
     chosen = record["chosen_alpha"]
     print("development-only a sweep (Spearman rho vs -valid_ppl):")

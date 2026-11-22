@@ -79,10 +79,12 @@ METHOD_ORDER = [
 # Formatting helpers
 # --------------------------------------------------------------------------
 def f4(value) -> str:
+    """Format a value to four decimal places, or show n/a if missing."""
     return "n/a" if value is None else f"{float(value):.4f}"
 
 
 def f6(value) -> str:
+    """Format a value to six decimal places, or show n/a if missing."""
     return "n/a" if value is None else f"{float(value):.6f}"
 
 
@@ -94,6 +96,7 @@ def f6s(value) -> str:
 
 
 def f2(value) -> str:
+    """Format a value to two decimal places, or show n/a if missing."""
     return "n/a" if value is None else f"{float(value):.2f}"
 
 
@@ -106,16 +109,19 @@ def f4s(value) -> str:
 
 
 def sci(value, digits: int = 2) -> str:
+    """Format a value in scientific notation with the given mantissa precision."""
     if value is None:
         return "n/a"
     return f"{float(value):.{digits}e}"
 
 
 def integer(value) -> str:
+    """Display an integer count or a dash when no count is available."""
     return "-" if value is None else f"{int(value):d}"
 
 
 def pct(value, digits: int = 4) -> str:
+    """Convert a fraction to a displayed percentage, or show n/a if missing."""
     return "n/a" if value is None else f"{100 * float(value):.{digits}f}%"
 
 
@@ -151,6 +157,7 @@ def estimate_width_pt(header, rows, font_pt: float = 10.0) -> float:
     the text width; it is never used to change a reported value.
     """
     def text_width(text: str) -> float:
+        """Approximate glyph widths in text and inline LaTeX math."""
         width = 0.0
         in_math = False
         for chunk in text.split("$"):
@@ -191,6 +198,7 @@ def estimate_width_pt(header, rows, font_pt: float = 10.0) -> float:
 
 
 def load(name: str) -> dict:
+    """Load a report input from the selected experiment data directory."""
     with open(DATA_DIR / name, encoding="utf-8") as handle:
         return json.load(handle)
 
@@ -199,6 +207,7 @@ def load(name: str) -> dict:
 # Renderers
 # --------------------------------------------------------------------------
 def render_markdown(table: dict) -> str:
+    """Render the table, caption and notes as GitHub-compatible Markdown."""
     header = table["header"]
     align = table["align"]
     rule = ["---"] * len(header)
@@ -217,6 +226,7 @@ def render_markdown(table: dict) -> str:
 
 
 def render_latex(table: dict) -> str:
+    """Render a booktabs table, scaling down only if it exceeds the text width."""
     header = table["header"]
     align = table["align"]
     spec = "".join({"l": "l", "r": "r", "c": "c"}[a] for a in align)
@@ -241,6 +251,7 @@ def render_latex(table: dict) -> str:
 
 
 def render_csv(table: dict) -> str:
+    """Serialize the header and rows as CSV without captions or notes."""
     import io
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\n")
@@ -825,6 +836,7 @@ def write_index(out_dir: Path, tables: list) -> Path:
 
 
 def main(argv=None) -> int:
+    """Parse the CLI options and render the requested tables and their index."""
     global DATA_DIR
     parser = argparse.ArgumentParser(
         description="Render the report tables from the committed result tables.")

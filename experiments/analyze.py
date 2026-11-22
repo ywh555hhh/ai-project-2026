@@ -22,14 +22,17 @@ DATA = ROOT / "nsc-starter/data"
 
 
 def read(path):
+    """Load a JSON input from the supplied path."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def write(path, value):
+    """Write stable, UTF-8 JSON and reject non-finite numbers."""
     Path(path).write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def percentile(values, fraction):
+    """Return the requested quantile using linear interpolation on sorted values."""
     values = sorted(values)
     index = (len(values) - 1) * fraction
     left = int(index)
@@ -38,10 +41,12 @@ def percentile(values, fraction):
 
 
 def rho(scores, quality):
+    """Compute the harness's tie-aware Spearman correlation against quality."""
     return harness.correlation(harness.ranks(scores), harness.ranks(quality))
 
 
 def method_name(alpha, family="prefix"):
+    """Find the evaluation result key for this alpha and weighting family."""
     if alpha == 0:
         return "original_nsc"
     return {"prefix": "sensitivity_a", "position": "position_control_a",
@@ -77,6 +82,7 @@ def bootstrap(scores, quality, plan):
 
 
 def profiles(keys, configs, resources, scores, ppl):
+    """Index recorded outcomes, baseline scores and resource profiles by architecture ID."""
     output = {}
     for i, key in enumerate(keys):
         c, r = configs[key], resources[key]
@@ -143,6 +149,7 @@ def failure_cases(keys, scores, ppl, sizes, selection):
 
 
 def analyze_split(split, plan, evaluation):
+    """Verify scores, then summarize structural effects, resource controls and selections."""
     configs, resources = read(DATA / "architectures.json"), read(DATA / "resources.json")
     keys = read(DATA / "splits.json")[split]
     labels = read(DATA / (split + "_labels.json"))
@@ -161,6 +168,7 @@ def analyze_split(split, plan, evaluation):
         for i, key in enumerate(keys)}
     if architecture_scores != evaluation["architecture_scores"][split]:
         raise RuntimeError("Evaluation data differ from current scores or labels; rerun evaluate_all.py")
+    # Nest the restrictions so each successive analysis tightens the same pair set.
     pairs = [(i, j) for i in range(len(keys)) for j in range(i)]
     matched = [(i, j) for i, j in pairs
                if instances[i]["d_model"] == instances[j]["d_model"]
@@ -182,6 +190,7 @@ def analyze_split(split, plan, evaluation):
                      for c, part in zip(instances, parts) for a in ALPHAS[1:]]
     residual_fractions = [abs(p["head_residual"]) / p["prefix_term"] for p in parts]
     adjacent_errors = []
+    # Swap whole layers; the formula predicts the signed score change, not a PPL change.
     for config, part in zip(instances, parts):
         for i in range(config["n_layer"] - 1):
             swapped = copy.deepcopy(config)
@@ -253,6 +262,7 @@ def analyze_split(split, plan, evaluation):
 
 
 def main():
+    """Write the supplementary analyses for both splits using the frozen method."""
     validate_selection()
     plan = {
         "status": "Proposal mechanism and resource analyses, with additional diagnostic settings; no method reselection",
