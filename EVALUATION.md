@@ -202,11 +202,10 @@ NSC ranks larger scored projection capacity highly; the parameter baseline and o
 
 ## Reproduction
 
-See [Setup and reproduction](README.md#setup-and-reproduction) for the tested
-Python environment, exact commands, expected outputs and step-by-step timings.
-The full setup includes SciPy for independent rank-correlation verification and
-Matplotlib for the report figures. The commands also distinguish regenerating
-figures and tables from the submitted snapshot from measuring fresh runtimes.
+See the [README reproduction instructions](README.md#reproduce-the-report) for
+the tested Python environment, exact commands, expected outputs and step-by-step
+timings. The full setup includes SciPy for independent rank-correlation
+verification and Matplotlib for the four report figures.
 
 The development choice is already recorded in `experiments/frozen_config.json`.
 `select_alpha.py` reproduces and verifies the complete development sweep without

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\caption{The archived GPT-2 / Transformer-XL-style panel contains 200 architectures, split into disjoint development and final architecture sets. Restricted pairs use the same-width and total-parameter ratio rule $\min/\max \geq 0.90$. Pool counts are listed for the 10M/20M/30M/50M total-parameter caps. The final split holds out architectures within the same archive.}
+\label{tab:table2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrl}
+\toprule
+Split & Architectures & Restricted pairs & Pools & Outcome \\
+\midrule
+development & 100 & 180 & 24/65/83/96 & Validation PPL \\
+final & 100 & 185 & 25/57/79/96 & Test PPL \\
+\bottomrule
+\end{tabular}
+\end{table}
